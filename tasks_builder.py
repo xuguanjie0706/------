@@ -35,8 +35,7 @@ def build_review_task(reviewer, context: ReviewContext, profile: GenreProfile, t
     设计重点：
     1) 强制注入类型、技能、路标、训练样本、正文，减少幻觉；
     2) 强制模板输出，确保结构可复用、可比较；
-    3) 要求证据化点评，避免空泛评价；
-    4) 明确要求引用三层路标标签（已证实/推断/建议）。
+    3) 要求证据化点评，避免空泛评价。
     """
     skills_text = build_skills_text(context.selected_skills)
     return Task(
@@ -67,8 +66,6 @@ def build_review_task(reviewer, context: ReviewContext, profile: GenreProfile, t
 3) 如发现与路标冲突，增加“## 设定冲突告警”。
 4) 增加“## 下一章建议钩子（3条）”。
 5) 语言简洁、可执行、面向商业化连载。
-6) 在“设定冲突告警”中，必须标注冲突对应的路标标签层级：
-   - [已证实] / [推断] / [建议]
 """,
         expected_output=f"{context.chapter_file} 的结构化评审报告。",
         agent=reviewer,
@@ -81,11 +78,6 @@ def build_chronicler_task(chronicler, chapter_file: str, chapter_content: str, r
 
     输入：章节正文 + 最终评审结果
     输出：可直接追加到 story_roadmap 的结构化增量块。
-
-    新规范（三层标签）：
-    - [已证实]：正文明确出现，且必须附“证据章号+原句关键词”。
-    - [推断]：可由正文合理推导，但尚未明确落地。
-    - [建议]：编辑建议，不属于剧情既成事实。
     """
     return Task(
         description=f"""
@@ -98,37 +90,14 @@ def build_chronicler_task(chronicler, chapter_file: str, chapter_content: str, r
 【评审结果】
 {review_result[:5000]}
 
-【硬规则（必须遵守）】
-1) 路标必须按三层标签输出：
-   - [已证实]
-   - [推断]
-   - [建议]
-2) 每条“设定/事件”若归入 [已证实]，必须包含：
-   - 证据章号（例如：{chapter_file}）
-   - 原句关键词（2-8字，可多个）
-3) 若缺少“证据章号+原句关键词”，该条不能进入 [已证实]，只能放入 [推断] 或删除。
-4) 严禁把纯编辑建议写进 [已证实]。
-
-输出格式（严格遵守）：
+输出格式：
 ## {chapter_file} 史官增量
-### [已证实]
-- 事件/设定：...
-  - 证据章号：{chapter_file}
-  - 原句关键词："..."、"..."
-
-### [推断]
-- 事件/设定：...
-  - 推断依据：...
-
-### [建议]
-- 编辑建议：...
-- 编辑建议：...
-
-### [冲突检查]
-- 与既有路标冲突：有/无
-- 冲突项：...
-- 修复建议：...
+- 关键事件：...
+- 角色状态变化：...
+- 新增设定/道具：...
+- 悬念与待回收伏笔：...
+- 与既有设定冲突：...
 """,
-        expected_output=f"{chapter_file} 的三层标签史官增量记录（含证据约束）。",
+        expected_output=f"{chapter_file} 的史官增量记录。",
         agent=chronicler,
     )
