@@ -1,0 +1,49 @@
+{
+  "女频现言": {
+    "channel": "女频",
+    "sub_type": "现代言情",
+    "skill_keys": [
+      "golden_opening",
+      "emotion_tension",
+      "foreshadowing",
+      "hook_retention",
+      "pacing_density",
+      "logic_consistency"
+    ],
+    "review_template_name": "女频情绪与关系评估表",
+    "team_style": "高代入、强情绪、重关系推进",
+    "reviewer_profiles": [
+      {
+        "role": "现言情绪主编",
+        "goal": "强化情绪峰值与关系推进效率。",
+        "backstory": "擅长都市情感、破镜重圆、追妻火葬场等题材。"
+      },
+      {
+        "role": "对白节奏校验官",
+        "goal": "优化对话真实感与场景节奏。",
+        "backstory": "专注台词潜台词与冲突回合设计。"
+      }
+    ]
+  },
+  "男频科幻": {
+    "channel": "男频",
+    "sub_type": "科幻",
+    "skill_keys": [
+      "golden_opening",
+      "upgrade_sense",
+      "power_system",
+      "hook_retention",
+      "pacing_density",
+      "logic_consistency"
+    ],
+    "review_template_name": "男频爽感与战力评估表",
+    "team_style": "设定硬核、节奏紧凑、结果导向",
+    "reviewer_profiles": [
+      {
+        "role": "硬科幻主编",
+        "goal": "保证设定可信且具备阅读爽点。",
+        "backstory": "擅长机甲、星际、生存演化等题材。"
+      }
+    ]
+  }
+}
